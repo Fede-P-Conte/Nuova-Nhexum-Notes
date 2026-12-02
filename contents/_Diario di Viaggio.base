@@ -1,0 +1,23 @@
+filters:
+  and:
+    - file.hasProperty("game_start")
+    - file.hasProperty("game_end")
+views:
+  - type: list
+    name: Vista
+    groupBy:
+      property: game_start
+      direction: ASC
+    order:
+      - game_start
+      - game_end
+      - main_location
+      - file.name
+    sort:
+      - property: game_start
+        direction: ASC
+      - property: game_end
+        direction: ASC
+      - property: real_date
+        direction: ASC
+    indentProperties: false

@@ -1,0 +1,64 @@
+filters:
+  and:
+    - type == "npc"
+views:
+  - type: table
+    name: All
+    groupBy:
+      property: arc
+      direction: ASC
+    order:
+      - name
+      - surname
+      - nickname
+      - arc
+      - group
+      - blurb
+      - file.name
+    sort:
+      - property: file.name
+        direction: DESC
+      - property: surname
+        direction: ASC
+  - type: list
+    name: Solmeria
+    filters:
+      and:
+        - file.hasProperty("arc")
+        - arc == "Solmeria"
+    groupBy:
+      property: group
+      direction: ASC
+    groupOrder:
+      - Morcant
+      - Wildfires
+      - Tiefling
+      - Guardie
+      - Lust Coming
+      - Altri
+    order:
+      - file.name
+      - blurb
+    sort:
+      - property: tier
+        direction: ASC
+    limit: 10
+    cardSize: 110
+    indentProperties: false
+    separator: ", "
+    markers: none
+    columnWidth: 210
+  - type: cards
+    name: Lust_coming_cards
+    filters:
+      or:
+        - group == "Lust Coming"
+        - file.name.contains("Nerio")
+    order:
+      - name
+      - surname
+    sort:
+      - property: group
+        direction: DESC
+    image: note.portrait
+    cardSize: 120
